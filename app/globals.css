@@ -1,26 +1,44 @@
+/* Mengimpor semua gaya Tailwind CSS (kelas seperti bg-white, text-slate-900, dll). */
 @import "tailwindcss";
 
+/* :root adalah elemen paling atas halaman. Di sini kita membuat variabel warna global. */
 :root {
+  /* Variabel warna latar belakang (putih). */
   --background: #ffffff;
+  /* Variabel warna teks utama (hampir hitam). */
   --foreground: #171717;
 }
 
+/* @theme inline mendaftarkan variabel di atas sebagai "token" Tailwind.
+   Contoh: setelah ini, kelas bg-background dan text-foreground bisa dipakai. */
 @theme inline {
+  /* Menghubungkan token warna background ke variabel --background. */
   --color-background: var(--background);
+  /* Menghubungkan token warna foreground (teks) ke variabel --foreground. */
   --color-foreground: var(--foreground);
+  /* Token font sans (tanpa kait) mengambil nilai dari variabel --font-geist-sans. */
   --font-sans: var(--font-geist-sans);
+  /* Token font mono (lebar sama) mengambil nilai dari variabel --font-geist-mono. */
   --font-mono: var(--font-geist-mono);
 }
 
+/* @media ... (prefers-color-scheme: dark) artinya aturan ini aktif
+   saat pengguna memakai mode gelap di perangkatnya. */
 @media (prefers-color-scheme: dark) {
   :root {
+    /* Warna latar menjadi sangat gelap di mode gelap. */
     --background: #0a0a0a;
+    /* Warna teks menjadi terang di mode gelap. */
     --foreground: #ededed;
   }
 }
 
+/* Aturan untuk seluruh elemen <body> (isi halaman). */
 body {
+  /* Memakai warna latar dari variabel --background. */
   background: var(--background);
+  /* Memakai warna teks dari variabel --foreground. */
   color: var(--foreground);
+  /* Menentukan jenis huruf: Arial, lalu Helvetica, lalu sans-serif sebagai cadangan. */
   font-family: Arial, Helvetica, sans-serif;
 }
